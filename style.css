@@ -238,14 +238,6 @@ footer {
     padding: 15px;
     font-size: 0.85rem;
 }
-
-/* =====================================================================
-   Diagrama do impedimento + Disputa de pênaltis (quiz)
-   Reaproveita as variáveis do site: o gramado usa os mesmos verdes do
-   .campo-tatico acima, e os cartões (diagrama/quiz) usam o mesmo padrão
-   "preto + borda dourada" que o nav já usa. Nada de paleta nova.
-   ===================================================================== */
-
 .fut-secao {
     margin: 2rem 0;
 }
