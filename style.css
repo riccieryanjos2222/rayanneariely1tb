@@ -1,3 +1,591 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+
+:root {
+   --verde-campo: #1a5d1a;
+   --verde-claro: #2d7d2d;
+   --dourado: #d4af37;
+   --preto-bola: #1a1a1a;
+   --cinza-linha: #e0e0e0;
+   --vermelho-cartao: #b0242c;
+}
+
+
+* {
+   box-sizing: border-box;
+}
+
+
+body {
+   background-color: #2d7d2d;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='600' viewBox='0 0 1000 600'%3E%3Crect width='1000' height='600' fill='%232d7d2d'/%3E%3Crect x='0' y='0' width='100' height='600' fill='%23276e27'/%3E%3Crect x='200' y='0' width='100' height='600' fill='%23276e27'/%3E%3Crect x='400' y='0' width='100' height='600' fill='%23276e27'/%3E%3Crect x='600' y='0' width='100' height='600' fill='%23276e27'/%3E%3Crect x='800' y='0' width='100' height='600' fill='%23276e27'/%3E%3Cg stroke='%23ffffff' stroke-width='4' fill='none' opacity='0.85'%3E%3Crect x='10' y='10' width='980' height='580'/%3E%3Cline x1='500' y1='10' x2='500' y2='590'/%3E%3Ccircle cx='500' cy='300' r='80'/%3E%3Ccircle cx='500' cy='300' r='4' fill='%23ffffff'/%3E%3Crect x='10' y='170' width='150' height='260'/%3E%3Crect x='10' y='230' width='60' height='140'/%3E%3Crect x='840' y='170' width='150' height='260'/%3E%3Crect x='930' y='230' width='60' height='140'/%3E%3Cpath d='M 160 240 A 80 80 0 0 1 160 360'/%3E%3Cpath d='M 840 240 A 80 80 0 0 0 840 360'/%3E%3C/g%3E%3C/svg%3E");
+   background-size: cover;
+   background-position: center;
+   background-attachment: fixed;
+   background-repeat: no-repeat;
+   color: #2b2b2b;
+   font-family: 'Open Sans', Arial, sans-serif;
+   margin: 0;
+   padding: 20px;
+   line-height: 1.6;
+   min-height: 100vh;
+}
+
+
+h1, h2, h3 {
+   font-family: 'Oswald', Arial, sans-serif;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+}
+
+
+/* Foco de teclado consistente em todo o site (antes só existia :hover) */
+a:focus-visible,
+button:focus-visible {
+   outline: 3px solid var(--dourado);
+   outline-offset: 2px;
+}
+
+
+/* Header estilo "gramado" */
+header {
+   background: repeating-linear-gradient(
+       90deg,
+       var(--verde-campo),
+       var(--verde-campo) 40px,
+       var(--verde-claro) 40px,
+       var(--verde-claro) 80px
+   );
+   color: #ffffff;
+   padding: 30px 20px;
+   border-radius: 20px;
+   text-align: center;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+header h1 {
+   margin: 0;
+   font-size: 2rem;
+   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Navegação estilo "cartões" */
+nav {
+   margin: 20px 0;
+   text-align: center;
+}
+
+
+nav a {
+   display: inline-flex;
+   align-items: center;
+   color: #ffffff;
+   background-color: var(--preto-bola);
+   text-decoration: none;
+   font-family: 'Oswald', sans-serif;
+   font-size: 0.9rem;
+   padding: 8px 14px;
+   margin: 4px;
+   border-radius: 6px;
+   border: 1px solid var(--dourado);
+   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+   transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+
+nav a:hover,
+nav a:focus-visible {
+   background-color: var(--verde-campo);
+   transform: translateY(-2px);
+}
+
+
+.nav-icon {
+   font-size: 1.1rem;
+   margin-right: 6px;
+   line-height: 1;
+}
+
+
+/* Conteúdo principal */
+main {
+   padding: 20px;
+   border: 1px solid var(--cinza-linha);
+   border-radius: 20px;
+   background-color: #ffffff;
+   max-width: 800px;
+   margin: 0 auto;
+}
+
+
+section {
+   margin-bottom: 30px;
+   padding-bottom: 20px;
+   border-bottom: 1px dashed var(--cinza-linha);
+}
+
+
+section:last-child {
+   border-bottom: none;
+   margin-bottom: 0;
+   padding-bottom: 0;
+}
+
+
+section h2 {
+   color: var(--verde-campo);
+   border-bottom: 4px solid var(--dourado);
+   display: inline-block;
+   padding-bottom: 4px;
+   margin-bottom: 15px;
+}
+
+
+section h3 {
+   color: var(--preto-bola);
+   margin-top: 20px;
+}
+
+
+main > section:first-of-type p {
+   font-style: italic;
+   color: #555555;
+}
+
+
+img {
+   max-width: 100%;
+   height: auto;
+   border-radius: 12px;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+   display: block;
+   margin: 20px auto 0;
+}
+
+
+/* Campo tático com as posições */
+.campo-tatico {
+   position: relative;
+   width: 100%;
+   max-width: 420px;
+   aspect-ratio: 5 / 7;
+   margin: 25px auto;
+   border-radius: 12px;
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+   background-color: #2d7d2d;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='700' viewBox='0 0 500 700'%3E%3Crect width='500' height='700' fill='%232d7d2d'/%3E%3Crect x='0' y='0' width='500' height='100' fill='%23276e27'/%3E%3Crect x='0' y='200' width='500' height='100' fill='%23276e27'/%3E%3Crect x='0' y='400' width='500' height='100' fill='%23276e27'/%3E%3Crect x='0' y='600' width='500' height='100' fill='%23276e27'/%3E%3Cg stroke='%23ffffff' stroke-width='4' fill='none' opacity='0.9'%3E%3Crect x='10' y='10' width='480' height='680'/%3E%3Cline x1='10' y1='350' x2='490' y2='350'/%3E%3Ccircle cx='250' cy='350' r='70'/%3E%3Ccircle cx='250' cy='350' r='4' fill='%23ffffff'/%3E%3Crect x='100' y='10' width='300' height='130'/%3E%3Crect x='175' y='10' width='150' height='55'/%3E%3Crect x='100' y='560' width='300' height='130'/%3E%3Crect x='175' y='635' width='150' height='55'/%3E%3C/g%3E%3C/svg%3E");
+   background-size: cover;
+   background-position: center;
+   border: 1px solid var(--verde-campo);
+}
+
+
+.posicao {
+   position: absolute;
+   transform: translate(-50%, -50%);
+   background: none;
+   border: none;
+   padding: 0;
+   cursor: pointer;
+   z-index: 2;
+}
+
+
+.posicao .badge {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 42px;
+   height: 42px;
+   border-radius: 50%;
+   background-color: var(--preto-bola);
+   color: #ffffff;
+   font-family: 'Oswald', sans-serif;
+   font-size: 0.68rem;
+   font-weight: 600;
+   border: 2px solid var(--dourado);
+   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+   transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+
+.posicao:hover .badge,
+.posicao:focus .badge {
+   background-color: var(--verde-campo);
+   transform: scale(1.15);
+}
+
+
+.posicao .tooltip {
+   display: none;
+   position: absolute;
+   top: 115%;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 170px;
+   background-color: #ffffff;
+   color: #2b2b2b;
+   text-align: left;
+   font-size: 0.75rem;
+   line-height: 1.4;
+   padding: 10px 12px;
+   border-radius: 8px;
+   border: 1px solid var(--cinza-linha);
+   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+   z-index: 5;
+}
+
+
+.posicao .tooltip strong {
+   display: block;
+   font-family: 'Oswald', sans-serif;
+   color: var(--verde-campo);
+   margin-bottom: 4px;
+   text-transform: uppercase;
+   font-size: 0.8rem;
+}
+
+
+.posicao:hover .tooltip,
+.posicao:focus .tooltip {
+   display: block;
+}
+
+
+/* Rodapé */
+footer {
+   margin-top: 20px;
+   background-color: var(--preto-bola);
+   color: #f0f0f0;
+   border-radius: 12px;
+   text-align: center;
+   padding: 15px;
+   font-size: 0.85rem;
+}
+
+
+/* =====================================================================
+  Diagrama do impedimento + Disputa de pênaltis (quiz)
+  Reaproveita as variáveis do site: o gramado usa os mesmos verdes do
+  .campo-tatico acima, e os cartões (diagrama/quiz) usam o mesmo padrão
+  "preto + borda dourada" que o nav já usa. Nada de paleta nova.
+  ===================================================================== */
+
+
+.fut-secao {
+   margin: 2rem 0;
+}
+
+
+.fut-secao h3 {
+   margin-top: 0;
+}
+
+
+.fut-lead {
+   max-width: 62ch;
+   margin: 0 0 1.1rem;
+   color: #555555;
+   font-size: 0.95rem;
+}
+
+
+/* ---------- Diagrama do impedimento ---------- */
+
+
+.fut-diagrama {
+   background-color: var(--verde-claro);
+   background-image: repeating-linear-gradient(
+       90deg,
+       var(--verde-claro),
+       var(--verde-claro) 76px,
+       var(--verde-campo) 76px,
+       var(--verde-campo) 152px
+   );
+   border-radius: 12px;
+   padding: 1rem 1rem 1.25rem;
+   border: 1px solid var(--verde-campo);
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+
+.fut-diagrama svg {
+   width: 100%;
+   height: auto;
+   display: block;
+}
+
+
+.fut-campo-fundo { fill: transparent; }
+.fut-listra { display: none; }
+.fut-linha { stroke: #ffffff; stroke-width: 2; fill: none; opacity: 0.9; }
+.fut-linha-tracejada {
+   stroke: var(--dourado);
+   stroke-width: 2;
+   stroke-dasharray: 6 6;
+   fill: none;
+   opacity: 0.9;
+   transition: transform 0.25s ease;
+}
+.fut-trajeto {
+   stroke: #ffffff;
+   stroke-width: 1.5;
+   stroke-dasharray: 3 5;
+   fill: none;
+   opacity: 0.6;
+}
+
+
+.fut-jogador circle { stroke: #ffffff; stroke-width: 2; }
+.fut-jogador text {
+   font-family: 'Oswald', sans-serif;
+   font-size: 11px;
+   font-weight: 600;
+   fill: #ffffff;
+   text-anchor: middle;
+}
+.fut-defensor circle { fill: #1c355c; }
+.fut-goleiro circle { fill: var(--preto-bola); }
+.fut-passador circle { fill: #3d3d3d; }
+.fut-atacante circle {
+   fill: var(--vermelho-cartao);
+   transition: cx 0.35s ease;
+}
+.fut-atacante.fut-legal circle { fill: var(--verde-campo); }
+
+
+.fut-bandeira {
+   transform-origin: 620px 40px;
+   transition: transform 0.3s ease;
+}
+.fut-bandeira.fut-ativa { transform: rotate(-18deg); }
+.fut-bandeira path { fill: var(--vermelho-cartao); }
+.fut-bandeira.fut-legal path { fill: #ffffff; }
+
+
+.fut-controles {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 0.6rem;
+   margin-top: 0.9rem;
+}
+
+
+.fut-btn {
+   font-family: 'Oswald', sans-serif;
+   font-weight: 600;
+   font-size: 0.78rem;
+   letter-spacing: 0.03em;
+   text-transform: uppercase;
+   background-color: var(--preto-bola);
+   color: #ffffff;
+   border: 1px solid var(--dourado);
+   padding: 0.5rem 0.85rem;
+   border-radius: 6px;
+   cursor: pointer;
+   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+   transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fut-btn:hover {
+   background-color: var(--verde-campo);
+   transform: translateY(-2px);
+}
+.fut-btn.fut-btn-secundario {
+   background-color: transparent;
+   color: #ffffff;
+   border: 1px solid #ffffff;
+}
+.fut-btn.fut-btn-secundario:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+
+.fut-status {
+   font-family: 'Oswald', sans-serif;
+   font-weight: 700;
+   font-size: 0.85rem;
+   letter-spacing: 0.03em;
+   padding: 0.4rem 0.7rem;
+   border-radius: 6px;
+   color: #ffffff;
+   background-color: var(--vermelho-cartao);
+   transition: background-color 0.25s ease;
+}
+.fut-status.fut-legal { background-color: var(--verde-campo); }
+
+
+/* ---------- Disputa de pênaltis (quiz) ---------- */
+
+
+.fut-quiz {
+   background-color: var(--preto-bola);
+   color: #ffffff;
+   border-radius: 12px;
+   border: 1px solid var(--dourado);
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+   padding: 1.25rem 1.25rem 1.5rem;
+}
+
+
+.fut-placar {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 0.5rem;
+   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+   padding-bottom: 0.75rem;
+   margin-bottom: 1rem;
+}
+
+
+.fut-placar-numero {
+   font-family: 'Oswald', sans-serif;
+   font-weight: 700;
+   font-size: 1.6rem;
+   letter-spacing: 0.04em;
+   color: var(--dourado);
+}
+
+
+.fut-cobrancas {
+   display: flex;
+   gap: 0.35rem;
+}
+.fut-cobranca-marca {
+   width: 14px;
+   height: 14px;
+   border-radius: 50%;
+   border: 1.5px solid rgba(255, 255, 255, 0.4);
+   background: transparent;
+}
+.fut-cobranca-marca.fut-gol { background-color: var(--verde-campo); border-color: var(--verde-campo); }
+.fut-cobranca-marca.fut-perdeu { background-color: var(--vermelho-cartao); border-color: var(--vermelho-cartao); }
+
+
+.fut-pergunta-num {
+   font-family: 'Oswald', sans-serif;
+   font-size: 0.72rem;
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   opacity: 0.7;
+   margin-bottom: 0.3rem;
+}
+
+
+.fut-cenario {
+   font-size: 0.98rem;
+   line-height: 1.5;
+   margin-bottom: 1rem;
+   max-width: 60ch;
+}
+
+
+.fut-opcoes {
+   display: grid;
+   gap: 0.55rem;
+   margin-bottom: 0.9rem;
+}
+
+
+.fut-opcao {
+   text-align: left;
+   background-color: rgba(255, 255, 255, 0.06);
+   border: 1px solid rgba(255, 255, 255, 0.3);
+   color: #ffffff;
+   padding: 0.6rem 0.8rem;
+   border-radius: 6px;
+   font-size: 0.9rem;
+   font-family: 'Open Sans', Arial, sans-serif;
+   cursor: pointer;
+   line-height: 1.4;
+}
+.fut-opcao:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.14); }
+.fut-opcao:disabled { cursor: default; }
+.fut-opcao.fut-correta { border-color: var(--verde-campo); background-color: rgba(26, 93, 26, 0.35); }
+.fut-opcao.fut-errada { border-color: var(--vermelho-cartao); background-color: rgba(176, 36, 44, 0.3); }
+
+
+.fut-explicacao {
+   font-size: 0.86rem;
+   opacity: 0.85;
+   border-left: 3px solid var(--dourado);
+   padding-left: 0.7rem;
+   margin-bottom: 1rem;
+   max-width: 60ch;
+}
+
+
+.fut-resultado {
+   font-family: 'Oswald', sans-serif;
+}
+.fut-resultado .fut-placar-numero { font-size: 2rem; }
+.fut-resultado p {
+   max-width: 55ch;
+   font-family: 'Open Sans', Arial, sans-serif;
+   font-weight: 400;
+   font-size: 0.95rem;
+   line-height: 1.5;
+   color: #f0f0f0;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+   .fut-atacante circle, .fut-bandeira, .fut-linha-tracejada { transition: none; }
+}
+
+
+/* Responsividade */
+@media (max-width: 600px) {
+   body {
+       padding: 10px;
+       background-attachment: scroll; /* fixed trava/pisca em Safari mobile */
+   }
+
+
+   header {
+       padding: 20px 10px;
+       border-radius: 12px;
+   }
+
+
+   header h1 {
+       font-size: 1.5rem;
+   }
+
+
+   main {
+       padding: 15px;
+       border-radius: 12px;
+   }
+
+
+   nav a {
+       font-size: 0.8rem;
+       padding: 6px 10px;
+   }
+
+
+   .posicao .badge {
+       width: 34px;
+       height: 34px;
+       font-size: 0.6rem;
+   }
+
+
+   .posicao .tooltip {
+       width: 130px;
+       font-size: 0.7rem;
+       padding: 8px 10px;
+   }
+
+
+   .fut-quiz, .fut-diagrama {
+       padding: 1rem;
+   }
+}
+
 /* Título de cada tópico com número estilando estilo futebol */
 .fut-secao-titulo {
     display: flex;
